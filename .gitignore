@@ -1,51 +1,131 @@
+# =========================================
 # Dependencies
+# =========================================
 node_modules/
-pnpm-store/
-.yarn/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
 
-# Build outputs
-.next/
-out/
-dist/
+# =========================================
+# Python
+# =========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# =========================================
+# Build
+# =========================================
 build/
-.vercel/
-.cache/
+dist/
+site/
+*.egg-info/
+*.whl
 
-# Environment variables
-.env*
-!.env.example  # Keep example env for reference
+# =========================================
+# React / Vite
+# =========================================
+.vite/
+*.tsbuildinfo
 
-# IDE / OS
-.vscode/
-.idea/
-*.swp
-*.swo
-.DS_Store
-Thumbs.db
-
+# =========================================
 # Logs
+# =========================================
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# Coverage / Reports
-coverage/
-*.nyc_output
+# =========================================
+# Environment
+# =========================================
+.env
+.env.*
+!.env.example
+!.env.template
 
-# Temp files
+# =========================================
+# IDE
+# =========================================
+.vscode/
+.idea/
+*.iml
+
+# =========================================
+# OS
+# =========================================
+.DS_Store
+Thumbs.db
+
+# =========================================
+# Docker
+# =========================================
+.docker/
+docker-data/
+docker-volumes/
+
+# =========================================
+# Kubernetes
+# =========================================
+*.kubeconfig
+kubeconfig
+.kube/
+
+# =========================================
+# Terraform
+# =========================================
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# =========================================
+# Secrets
+# =========================================
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+*.keystore
+secrets/
+vault/
+
+# =========================================
+# GitHub Actions
+# =========================================
+.github/artifacts/
+.github/cache/
+
+# =========================================
+# AI / LLM
+# =========================================
+.cache/
+models/
+checkpoints/
+datasets/
+embeddings/
+vectorstore/
+chroma/
+faiss/
+qdrant_data/
+
+# =========================================
+# Temporary
+# =========================================
 tmp/
 temp/
+.cache-loader/
 *.tmp
-
-# Local mocks only
-mocks/local/
-mocks/temp/
-
-# Docker
-docker-compose.override.yml
-.dockerignore
-
-# Miscellaneous
 *.bak
-*.old
