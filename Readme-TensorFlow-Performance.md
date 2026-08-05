@@ -1,95 +1,284 @@
-จัดให้ครับ ✨  
-นี่คือ Section Performance Optimization ที่คุณสามารถเพิ่มเข้าไปใน README-TensorFlow.md เพื่อช่วยให้การเทรนและ inference เร็วขึ้น:
+ผมแนะนำให้ยกระดับจาก README แบบ "ตัวอย่าง" เป็น README ที่พร้อมสำหรับ GitHub และใช้งานจริง ดังนี้
+
+````markdown
+# CrystalCastle AI (TensorFlow Edition)
+
+> TensorFlow-based machine learning framework for training, evaluation, and inference.
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
-⚡ Performance Optimization
+# Overview
 
-🖥️ 1. ใช้ GPU Acceleration
-- ใน Dockerfile ให้ใช้ base image ที่รองรับ GPU เช่น:  
-  `dockerfile
-  FROM tensorflow/tensorflow:2.15.0-gpu
-  `
-- ตรวจสอบว่าเครื่องมี NVIDIA driver และติดตั้ง nvidia-docker2 หรือ --gpus all ตอน run container:  
-  `bash
-  docker run --gpus all crystalcastle-ai
-  `
+CrystalCastle AI provides a reproducible TensorFlow workflow for:
 
----
+- Model training
+- Model evaluation
+- Batch inference
+- Real-time inference
+- Docker deployment
 
-📦 2. ปรับ Batch Size และ Epochs
-- ใน model.py สามารถปรับค่า batch_size และ epochs ให้เหมาะสมกับ dataset:  
-  `python
-  model.fit(X, y, epochs=20, batch_size=32)
-  `
-- Batch size ใหญ่ → เร็วขึ้นแต่ใช้ memory มาก  
-- Batch size เล็ก → ช้าแต่แม่นยำขึ้น  
+The project is organized to separate training logic, inference logic, and model artifacts, making it easier to maintain and deploy.
 
 ---
 
-🧮 3. ใช้ Mixed Precision Training
-- เปิดใช้งาน mixed precision เพื่อให้เทรนเร็วขึ้นบน GPU:  
-  `python
-  from tensorflow.keras import mixed_precision
-  mixedprecision.setglobalpolicy('mixedfloat16')
-  `
+# Features
+
+- TensorFlow/Keras training pipeline
+- Saved model management
+- Docker support
+- Reproducible Python environment
+- GPU-ready (optional)
+- CI/CD friendly
+- Easy deployment
 
 ---
 
-🗂️ 4. ลด Overhead ของ Container
-- เพิ่ม .dockerignore เพื่อกันไฟล์ไม่จำเป็น เช่น dataset ขนาดใหญ่, .pyc, .log  
-- ใช้ multi-stage build เพื่อลดขนาด image  
+# Project Structure
+
+```
+crystalcastle-ai/
+
+├── app/
+│   ├── main.py
+│   ├── inference.py
+│   ├── model.py
+│   └── utils.py
+│
+├── models/
+│   ├── model.keras
+│   └── checkpoints/
+│
+├── datasets/
+│
+├── notebooks/
+│
+├── tests/
+│
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README-TensorFlow.md
+```
 
 ---
 
-🔍 5. Monitor Performance
-- ใช้ TensorBoard เพื่อติดตามการเทรน:  
-  `python
-  tensorboardcallback = tf.keras.callbacks.TensorBoard(logdir="./logs")
-  model.fit(X, y, epochs=5, callbacks=[tensorboard_callback])
-  `
-- รัน TensorBoard ใน container:  
-  `bash
-  docker run -p 6006:6006 crystalcastle-ai tensorboard --logdir=./logs
-  `
+# Requirements
+
+- Python 3.11+
+- TensorFlow 2.x
+- pip
+- Docker (optional)
 
 ---
 
-🇬🇧 English Version
+# Installation
 
-🖥️ 1. GPU Acceleration
-- Use GPU-enabled base image:  
-  `dockerfile
-  FROM tensorflow/tensorflow:2.15.0-gpu
-  `
-- Run container with GPU:  
-  `bash
-  docker run --gpus all crystalcastle-ai
-  `
+Clone repository
 
-📦 2. Adjust Batch Size & Epochs
-- Tune batch_size and epochs in model.py:  
-  `python
-  model.fit(X, y, epochs=20, batch_size=32)
-  `
+```bash
+git clone https://github.com/1napz/crystalcastle-ai.git
 
-🧮 3. Mixed Precision Training
-- Enable mixed precision for faster GPU training:  
-  `python
-  from tensorflow.keras import mixed_precision
-  mixedprecision.setglobalpolicy('mixedfloat16')
-  `
+cd crystalcastle-ai
+```
 
-🗂️ 4. Reduce Container Overhead
-- Add .dockerignore to exclude unnecessary files  
-- Use multi-stage builds to shrink image size  
+Create virtual environment
 
-🔍 5. Monitor Performance
-- Use TensorBoard to track training progress  
-- Run TensorBoard inside container with port mapping  
+```bash
+python -m venv .venv
+```
+
+Linux/macOS
+
+```bash
+source .venv/bin/activate
+```
+
+Windows
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install packages
+
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
-แบบนี้ README-TensorFlow.md ของคุณจะครบทั้ง Setup → Run → Test → Troubleshooting → Optimization เลยครับ ✅  
+# Training
 
-คุณอยากให้ผมช่วยทำ Diagram แสดง Performance Workflow (GPU, Batch Size, Mixed Precision, TensorBoard) เพิ่มเข้าไปด้วยไหมครับ จะได้เห็นภาพรวมการปรับแต่งชัดเจน?
+Train a new model
+
+```bash
+python app/model.py
+```
+
+The trained model will be stored inside
+
+```
+models/
+```
+
+---
+
+# Inference
+
+Run inference
+
+```bash
+python app/main.py
+```
+
+---
+
+# Docker
+
+Build
+
+```bash
+docker build -t crystalcastle-ai .
+```
+
+Run
+
+```bash
+docker run --rm crystalcastle-ai
+```
+
+---
+
+# Workflow
+
+```
+          Dataset
+              │
+              ▼
+        Data Processing
+              │
+              ▼
+         Model Training
+              │
+              ▼
+        Save TensorFlow Model
+              │
+      ┌───────┴────────┐
+      ▼                ▼
+ Batch Inference   Online API
+      │                │
+      └────────┬───────┘
+               ▼
+           Predictions
+```
+
+---
+
+# Development
+
+Run tests
+
+```bash
+pytest
+```
+
+Lint
+
+```bash
+ruff check .
+```
+
+Format
+
+```bash
+black .
+```
+
+---
+
+# Docker Architecture
+
+```
+┌───────────────────────────┐
+│      Docker Container     │
+│                           │
+│  TensorFlow Runtime       │
+│  Python Application       │
+│  Saved Models             │
+└─────────────┬─────────────┘
+              │
+              ▼
+      Prediction Output
+```
+
+---
+
+# Future Roadmap
+
+- REST API
+- FastAPI integration
+- GPU training
+- TensorBoard support
+- MLflow tracking
+- ONNX export
+- Kubernetes deployment
+- Model versioning
+- GitHub Actions pipeline
+
+---
+
+# License
+
+MIT License
+````
+
+## สิ่งที่ผมแนะนำเพิ่มเติม
+
+ถ้า repo นี้จะเป็นหนึ่งใน ecosystem ของ CrystalCastle ผมจะเพิ่มไฟล์เหล่านี้ด้วย
+
+```
+crystalcastle-ai/
+
+.github/
+    workflows/
+        ci.yml
+        release.yml
+
+docs/
+    architecture.md
+    deployment.md
+    training.md
+    inference.md
+
+app/
+models/
+datasets/
+tests/
+
+Dockerfile
+docker-compose.yml
+
+mkdocs.yml
+
+README.md
+README-TensorFlow.md
+
+LICENSE
+SECURITY.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+
+requirements.txt
+requirements-dev.txt
+
+.pre-commit-config.yaml
+```
+
+แบบนี้จะทำให้ repository ดูเป็นมาตรฐานระดับ production มากขึ้น และพร้อมต่อยอดไปยัง CI/CD, Docker และ Kubernetes ได้ง่ายในอนาคตครับ
