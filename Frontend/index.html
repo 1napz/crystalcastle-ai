@@ -2,9 +2,111 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Frontend Dashboard</title>
+  <title>Zyntro​ Media Webpage</title>
 </head>
+<style>
+    .zyntro-services {
+        font-family: 'Noto Sans Thai', sans-serif;
+        color: #e0e0e0;
+        background-color: #0a011b; /* Deep Indigo ตาม CI ของแบรนด์ */
+        padding: 40px 20px;
+        border-radius: 15px;
+    }
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .service-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(167, 216, 222, 0.2); /* Crystal Blue border */
+        border-radius: 12px;
+        padding: 25px;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        backdrop-filter: blur(10px); /* Glassmorphism style */
+    }
+    .service-card:hover {
+        transform: translateY(-5px);
+        border-color: #a7d8de;
+    }
+    .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+    .service-card h3 {
+        color: #a7d8de; /* Crystal Blue */
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    .service-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #cccccc;
+    }
+    .tech-tag {
+        display: inline-block;
+        background: rgba(204, 204, 255, 0.1); /* Periwinkle highlight */
+        color: #ccccff;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+    .services-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .services-header h2 {
+        font-size: 2.5rem;
+        background: linear-gradient(90deg, #a7d8de, #ccccff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
 
+<section class="zyntro-services">
+    <div class="services-header">
+        <h2>Our Services</h2>
+        <p>ยกระดับแบรนด์แฟชั่นด้วยนวัตกรรม Multi-Agent และเทคโนโลยี AI ระดับสูงสุด</p>
+    </div>
+
+    <div class="services-grid">
+        <!-- 1. Multi-Agent Orchestration -->
+        <div class="service-card">
+            <span class="service-icon">🤖</span>
+            <h3>Multi-Agent Orchestration</h3>
+            <p>ระบบบริหารจัดการ AI เอเจนท์แบบอัตโนมัติ โดยใช้โมเดลระดับสูงเป็น Orchestrator คอยวางแผนและสั่งการ Worker Agents เฉพาะทางเพื่อให้ได้ผลลัพธ์ที่แม่นยำและทำงานต่อเนื่อง 24 ชั่วโมง</p>
+            <span class="tech-tag">Gemini 1.5 Pro & Flash</span>
+        </div>
+
+        <!-- 2. AI Video Production -->
+        <div class="service-card">
+            <span class="service-icon">🎬</span>
+            <h3>AI Fashion Video Production</h3>
+            <p>เปลี่ยนภาพนิ่งจาก Shopee ให้เป็นวิดีโอโปรโมทระดับพรีเมียม (Image-to-Video) พร้อม AI Generator สำหรับสร้าง Prompt, แคปชัน และ Thumbnail ในสไตล์ Streetwear และ Retro โดยเฉพาะ</p>
+            <span class="tech-tag">AI Video Engine Studio</span>
+        </div>
+
+        <!-- 3. Autonomous QA & Monitoring -->
+        <div class="service-card">
+            <span class="service-icon">🛡️</span>
+            <h3>Autonomous Web QA</h3>
+            <p>ระบบตรวจสอบหน้าเว็บแฟชั่นอัตโนมัติด้วย Playwright จำลองพฤติกรรมผู้ใช้บนอุปกรณ์ต่างๆ (เช่น iPhone 13) ตรวจหาลิงก์เสียและแจ้งเตือนผ่าน LINE Notify หรือ Messaging API ทันทีที่พบปัญหา</p>
+            <span class="tech-tag">Playwright & Python Automation</span>
+        </div>
+
+        <!-- 4. Smart Trend Intelligence -->
+        <div class="service-card">
+            <span class="service-icon">🔍</span>
+            <h3>Smart Trend Intelligence</h3>
+            <p>วิเคราะห์เทรนด์แฟชั่นแบบ Real-time จาก Threads, X และ Reddit โดยใช้ AI Scraper Agent สรุปข้อมูลเชิงลึกเป็น Markdown Report ช่วยให้แบรนด์ก้าวล้ำนำคู่แข่งเสมอ</p>
+            <span class="tech-tag">Social Listening Agents</span>
+        </div>
+    </div>
+</section>
 <body>
 
   <h1>📊 Crystal Castle Frontend</h1>
